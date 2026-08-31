@@ -1,0 +1,18 @@
+import requests
+import json
+
+url = "http://localhost:5000/api/predict"
+data = {
+    "area": 2500,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "age": 5,
+    "location_score": 8.5,
+    "garage": 2,
+    "floors": 2,
+    "condition": 4,
+    "sqft_basement": 800
+}
+
+response = requests.post(url, json=data)
+print(json.dumps(response.json(), indent=2))
